@@ -39,7 +39,7 @@ public class Day01 : BaseSolver
 
     string SolvePart2(List<Direction> directions)
     {
-        HashSet<(int, int)> locationVisited = new HashSet<(int, int)>();
+        HashSet<(int, int)> locationVisited = [(0, 0)];
         int x = 0;
         int y = 0;
         DirectionFacing facing = DirectionFacing.North;
@@ -62,54 +62,42 @@ public class Day01 : BaseSolver
 
             if (facing == DirectionFacing.North)
             {
-                for (int yi = y; yi > y - direction.Count; yi--)
+                for (int i = direction.Count; i > 0; i--)
                 {
-                    if (!locationVisited.Add((x, yi)))
-                    {
-                        return (Math.Abs(x) + Math.Abs(yi)).ToString();
-                    }
+                    y--;
+                    if (!locationVisited.Add((x, y)))
+                        return (Math.Abs(x) + Math.Abs(y)).ToString();
                 }
-
-                y -= direction.Count;
             }
 
             else if (facing == DirectionFacing.East)
             {
-                for (int xi = x; xi < x + direction.Count; xi++)
+                for (int i = 0; i < direction.Count; i++)
                 {
-                    if (!locationVisited.Add((xi, y)))
-                    {
-                        return (Math.Abs(x) + Math.Abs(xi)).ToString();
-                    }
+                    x++;
+                    if (!locationVisited.Add((x, y)))
+                        return (Math.Abs(x) + Math.Abs(y)).ToString();
                 }
-
-                x += direction.Count;
             }
 
             else if (facing == DirectionFacing.South)
             {
-                for (int yi = y; yi < y + direction.Count; yi++)
+                for (int i = 0; i < direction.Count; i++)
                 {
-                    if (!locationVisited.Add((x, yi)))
-                    {
-                        return (Math.Abs(x) + Math.Abs(yi)).ToString();
-                    }
+                    y++;
+                    if (!locationVisited.Add((x, y)))
+                        return (Math.Abs(x) + Math.Abs(y)).ToString();
                 }
-
-                y += direction.Count;
             }
 
             else if (facing == DirectionFacing.West)
             {
-                for (int xi = x; xi > x - direction.Count; xi--)
+                for (int i = direction.Count; i > 0; i--)
                 {
-                    if (!locationVisited.Add((xi, y)))
-                    {
-                        return (Math.Abs(x) + Math.Abs(xi)).ToString();
-                    }
+                    x--;
+                    if (!locationVisited.Add((x, y)))
+                        return (Math.Abs(x) + Math.Abs(y)).ToString();
                 }
-
-                x -= direction.Count;
             }
         }
 
